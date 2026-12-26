@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ucapan — pesan yang menunggu waktunya</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <header>
+    <h1>✉ Ucapan</h1>
+    <p>Pesan terkunci yang baru terbuka pada waktunya.</p>
+  </header>
+  <nav>
+    <button data-tab="buka" class="on">Buka</button>
+    <button data-tab="buat">Buat</button>
+    <button data-tab="petunjuk">Petunjuk</button>
+  </nav>
+
+  <section id="buka">
+    <form id="formBuka">
+      <label>Alamat ucapan
+        <input name="slug" required autocomplete="off" autocapitalize="none" placeholder="contoh: untuk-ananda">
+      </label>
+      <label>Kata sandi
+        <input name="sandi" type="password" required autocomplete="off">
+      </label>
+      <button class="utama">Buka ucapan</button>
+    </form>
+    <p class="status" id="statusBuka" role="status"></p>
+    <div id="hasil" hidden></div>
+  </section>
+
+  <section id="buat" hidden>
+    <form id="formBuat">
+      <label>Alamat ucapan <small>huruf kecil, angka, tanda hubung</small>
+        <input name="slug" required pattern="[a-z0-9][a-z0-9\-]{2,59}" autocomplete="off" autocapitalize="none" placeholder="untuk-ananda">
+      </label>
+      <label>Kata sandi <small>minimal 10 karakter, disarankan kalimat</small>
+        <input name="sandi" type="password" required minlength="10" autocomplete="new-password">
+      </label>
+      <label>Ulangi kata sandi
+        <input name="sandi2" type="password" required autocomplete="new-password">
+      </label>
+      <label>Tulisan
+        <textarea name="teks" rows="5" placeholder="Tulis pesanmu..."></textarea>
+      </label>
+      <label>Video / audio <small id="batas"></small>
+        <input name="berkas" type="file" accept="video/*,audio/*" multiple>
+      </label>
+      <label>Bisa dibuka mulai
+        <input name="buka" type="datetime-local" required>
+      </label>
+      <label>Sampai <small>kosongkan jika tanpa batas</small>
+        <input name="tutup" type="datetime-local">
+      </label>
+      <fieldset>
+        <legend>Penerima boleh mengunduh?</legend>
+        <label class="pilih"><input type="radio" name="unduh" value="1" checked> Ya, bisa diunduh dan dibuka berulang</label>
+        <label class="pilih"><input type="radio" name="unduh" value="0"> Tidak, hanya 1x tayang lalu dihapus</label>
+      </fieldset>
+      <button class="utama">Kunci &amp; simpan</button>
+    </form>
+    <p class="status" id="statusBuat" role="status"></p>
+  </section>
+
+  <section id="petunjuk" hidden>
+    <h2>Membuat ucapan</h2>
+    <ol>
+      <li>Pilih <b>Buat</b>, lalu tentukan alamat ucapan.</li>
+      <li>Buat kata sandi minimal 10 karakter.</li>
+      <li>Isi tulisan, lampirkan video atau audio bila perlu.</li>
+      <li>Atur tanggal mulai dan tanggal akhir masa buka.</li>
+      <li>Pilih boleh diunduh atau hanya 1x tayang.</li>
+      <li>Tekan <b>Kunci &amp; simpan</b>.</li>
+      <li>Kirim alamat dan kata sandi kepada penerima, sebaiknya lewat dua jalur berbeda.</li>
+    </ol>
+    <h2>Membuka ucapan</h2>
+    <ol>
+      <li>Pilih <b>Buka</b> pada tanggal yang ditentukan.</li>
+      <li>Masukkan alamat ucapan dan kata sandi.</li>
+      <li>Untuk ucapan 1x tayang: siapkan diri dulu. Jangan menutup atau memuat ulang halaman, karena ucapan tidak bisa dibuka lagi.</li>
+    </ol>
+    <h2>Yang perlu diketahui</h2>
+    <ul>
+      <li>Isi dikunci di perangkatmu sebelum dikirim. Pengelola server tidak menerima kata sandimu.</li>
+      <li><b>Kata sandi yang lupa tidak bisa dipulihkan.</b> Ucapannya ikut hilang.</li>
+      <li>"Tidak bisa diunduh" menghilangkan tombol unduh dan membatasi 1x tayang, tetapi tidak bisa mencegah penerima merekam layar atau suara.</li>
+    </ul>
+  </section>
+</main>
+<script src="app.js"></script>
+</body>
+</html>

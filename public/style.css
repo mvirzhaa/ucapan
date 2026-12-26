@@ -1,0 +1,32 @@
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:#f6f3ee;color:#1f2430;font:16px/1.55 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+main{max-width:520px;margin:0 auto;padding:24px 16px 48px}
+header{text-align:center}
+h1{margin:0;font:600 2rem/1.2 Georgia,serif;color:#3b4c75}
+header p{margin:4px 0 20px;color:#646a78}
+h2{font-size:1.05rem;color:#3b4c75;margin:20px 0 6px}
+nav{display:flex;gap:4px;background:#e9e4da;border-radius:12px;padding:4px;margin-bottom:16px}
+nav button{flex:1;border:0;background:none;padding:10px;border-radius:9px;font:inherit;cursor:pointer;color:#4a4f5c}
+nav button.on{background:#fff;color:#3b4c75;font-weight:600;box-shadow:0 1px 3px #0002}
+section{background:#fff;border-radius:16px;padding:20px;box-shadow:0 2px 14px #0000000f}
+label{display:block;margin-bottom:14px;font-weight:600;font-size:.93rem}
+small{font-weight:400;color:#777d8a}
+input:not([type=radio]),textarea{display:block;width:100%;margin-top:5px;padding:11px 12px;font:inherit;font-weight:400;border:1px solid #d6d1c6;border-radius:10px;background:#fff;color:inherit}
+input:focus,textarea:focus,button:focus-visible{outline:2px solid #f59e0b;outline-offset:1px}
+fieldset{border:1px solid #d6d1c6;border-radius:10px;margin:0 0 16px;padding:10px 12px}
+legend{font-weight:600;font-size:.93rem}
+.pilih{font-weight:400;margin:6px 0}
+.utama{width:100%;border:0;border-radius:10px;padding:13px;font:600 1rem system-ui,sans-serif;background:#3b4c75;color:#fff;cursor:pointer}
+.utama:disabled{opacity:.6;cursor:wait}
+.status{margin:12px 0 0;min-height:1em}
+.status.err{color:#b3261e}
+.status.ok{color:#1d6b3c}
+#hasil{margin-top:16px;border-top:2px dashed #e2ddd2;padding-top:16px}
+.pesan{white-space:pre-wrap;overflow-wrap:anywhere;font:1.1rem/1.7 Georgia,serif}
+.peringatan{background:#fff4dc;border-radius:10px;padding:10px 12px;font-size:.92rem}
+.media{margin:14px 0}
+.media video{width:100%;border-radius:10px;background:#000}
+.media audio{width:100%}
+.unduh{display:inline-block;margin:6px 8px 0 0;color:#3b4c75;font-weight:600}
+.sekali{user-select:none;-webkit-user-select:none}
