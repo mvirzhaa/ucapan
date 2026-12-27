@@ -2,6 +2,21 @@
 
 Menyimpan tulisan, video, dan audio terenkripsi yang baru bisa dibuka pada waktu yang ditentukan.
 
+## Versi 2
+Tampilan hitam-merah, animasi amplop, surat di kertas, unduh QR, link YouTube, dan musik pengiring.
+
+### Memperbarui dari versi 1
+1. Cadangkan database. JANGAN ganti `.env`, terutama `MASTER_KEY`.
+2. Timpa berkas aplikasi dengan isi versi 2.
+3. Jalankan `npm install` (ada paket baru), lalu restart aplikasi.
+4. Skema database tidak berubah, jadi ucapan lama tetap bisa dibuka.
+
+### Catatan
+- QR berisi `alamat-web/#alamat-ucapan`. Buat ucapan dari domain resmi (bukan localhost) agar QR bisa dipakai penerima.
+- Ganti musik dengan menimpa `public/musik.mp3`.
+- Huruf Playfair Display dan Caveat berlisensi SIL OFL (lihat `public/fonts`).
+- Video yang paling aman: MP4 (H.264). YouTube bisa menolak diputar jika pemiliknya melarang penyematan.
+
 ## Menjalankan
 Perlu Node.js 22.9+ dan PostgreSQL 13+.
 

@@ -8,15 +8,11 @@
 </head>
 <body>
 <main>
-  <header>
-    <h1>✉ Ucapan</h1>
-    <p>Pesan terkunci yang baru terbuka pada waktunya.</p>
+  <header id="kepala">
+    <h1>UCAPAN</h1>
+    <p>Ada kata yang menunggu waktunya.</p>
   </header>
-  <nav>
-    <button data-tab="buka" class="on">Buka</button>
-    <button data-tab="buat">Buat</button>
-    <button data-tab="petunjuk">Petunjuk</button>
-  </nav>
+  <button type="button" id="kembali" hidden>← Kembali</button>
 
   <section id="buka">
     <form id="formBuka">
@@ -26,10 +22,9 @@
       <label>Kata sandi
         <input name="sandi" type="password" required autocomplete="off">
       </label>
-      <button class="utama">Buka ucapan</button>
+      <button class="utama">BUKA SURAT</button>
     </form>
     <p class="status" id="statusBuka" role="status"></p>
-    <div id="hasil" hidden></div>
   </section>
 
   <section id="buat" hidden>
@@ -43,8 +38,19 @@
       <label>Ulangi kata sandi
         <input name="sandi2" type="password" required autocomplete="new-password">
       </label>
-      <label>Tulisan
+      <div class="dua">
+        <label>Untuk <small>opsional</small>
+          <input name="penerima" maxlength="40" autocomplete="off" placeholder="Ananda">
+        </label>
+        <label>Dari <small>opsional</small>
+          <input name="pengirim" maxlength="40" autocomplete="off" placeholder="Ayah">
+        </label>
+      </div>
+      <label>Isi surat
         <textarea name="teks" rows="5" placeholder="Tulis pesanmu..."></textarea>
+      </label>
+      <label>Link YouTube <small>opsional</small>
+        <input name="youtube" type="url" autocomplete="off" placeholder="https://youtu.be/...">
       </label>
       <label>Video / audio <small id="batas"></small>
         <input name="berkas" type="file" accept="video/*,audio/*" multiple>
@@ -60,36 +66,66 @@
         <label class="pilih"><input type="radio" name="unduh" value="1" checked> Ya, bisa diunduh dan dibuka berulang</label>
         <label class="pilih"><input type="radio" name="unduh" value="0"> Tidak, hanya 1x tayang lalu dihapus</label>
       </fieldset>
-      <button class="utama">Kunci &amp; simpan</button>
+      <button class="utama">SEGEL SURAT</button>
     </form>
     <p class="status" id="statusBuat" role="status"></p>
+    <div id="tersegel" hidden>
+      <h2>Surat telah disegel</h2>
+      <p id="masaBuka"></p>
+      <div class="bingkai-qr"><canvas id="qr" width="600" height="680" aria-label="Kode QR alamat ucapan"></canvas></div>
+      <button type="button" class="utama" id="unduhQr">⬇ UNDUH QR (PNG)</button>
+      <button type="button" class="garis" id="salin">Salin tautan</button>
+      <p class="kecil">QR hanya berisi alamat. Kirim kata sandi secara terpisah.</p>
+      <button type="button" class="garis" id="buatLagi">Buat surat lain</button>
+    </div>
   </section>
 
   <section id="petunjuk" hidden>
     <h2>Membuat ucapan</h2>
     <ol>
-      <li>Pilih <b>Buat</b>, lalu tentukan alamat ucapan.</li>
+      <li>Tekan tombol <b>+</b> di pojok kanan bawah, lalu tentukan alamat ucapan.</li>
       <li>Buat kata sandi minimal 10 karakter.</li>
-      <li>Isi tulisan, lampirkan video atau audio bila perlu.</li>
+      <li>Isi surat, lalu tambahkan link YouTube, video, atau audio bila perlu.</li>
       <li>Atur tanggal mulai dan tanggal akhir masa buka.</li>
       <li>Pilih boleh diunduh atau hanya 1x tayang.</li>
-      <li>Tekan <b>Kunci &amp; simpan</b>.</li>
-      <li>Kirim alamat dan kata sandi kepada penerima, sebaiknya lewat dua jalur berbeda.</li>
+      <li>Tekan <b>Segel Surat</b>, lalu unduh kode QR.</li>
+      <li>Kirim QR (atau alamat) dan kata sandi kepada penerima, sebaiknya lewat dua jalur berbeda.</li>
     </ol>
     <h2>Membuka ucapan</h2>
     <ol>
-      <li>Pilih <b>Buka</b> pada tanggal yang ditentukan.</li>
-      <li>Masukkan alamat ucapan dan kata sandi.</li>
+      <li>Pindai QR atau buka web ini pada tanggal yang ditentukan.</li>
+      <li>Masukkan kata sandi (dan alamat ucapan bila belum terisi), lalu ketuk segel amplop.</li><li>Bila video atau audio tidak berputar sendiri, ketuk tombol putar.</li>
       <li>Untuk ucapan 1x tayang: siapkan diri dulu. Jangan menutup atau memuat ulang halaman, karena ucapan tidak bisa dibuka lagi.</li>
     </ol>
     <h2>Yang perlu diketahui</h2>
     <ul>
+      <li>Video YouTube tetap bisa ditonton ulang lewat YouTube oleh orang yang tahu linknya, termasuk pada ucapan 1x tayang.</li>
       <li>Isi dikunci di perangkatmu sebelum dikirim. Pengelola server tidak menerima kata sandimu.</li>
       <li><b>Kata sandi yang lupa tidak bisa dipulihkan.</b> Ucapannya ikut hilang.</li>
       <li>"Tidak bisa diunduh" menghilangkan tombol unduh dan membatasi 1x tayang, tetapi tidak bisa mencegah penerima merekam layar atau suara.</li>
     </ul>
   </section>
+<section id="amplop" hidden>
+  <p class="peringatan" id="ingat" hidden>Ini tayangan satu-satunya. Jangan tutup atau muat ulang halaman.</p>
+  <button type="button" id="panggung" aria-label="Ketuk segel untuk membuka amplop">
+    <span class="belakang"></span>
+    <span class="kertas" id="cuplikan"></span>
+    <svg class="depan" width="316" height="210" aria-hidden="true"><path d="M0 0L158 120L0 210Z" fill="#a40c1b"/><path d="M316 0L158 120L316 210Z" fill="#a40c1b"/><path d="M0 210L158 96L316 210Z" fill="#c21122"/></svg>
+    <svg class="tutup" width="316" height="132" aria-hidden="true"><path d="M0 0L158 132L316 0Z" fill="#8c0a16" stroke="#e8414f"/></svg>
+    <span class="segel">U</span>
+    <span class="ket" id="ket">Ketuk segel untuk membuka</span>
+  </button>
+</section>
+<section id="surat" hidden></section>
 </main>
+<div id="pintas">
+  <button type="button" data-tab="petunjuk" class="bulat kecil-bulat" aria-label="Petunjuk pemakaian" title="Petunjuk">?</button>
+  <button type="button" data-tab="buat" class="bulat" aria-label="Buat pesan" title="Buat pesan">+</button>
+</div>
+<audio id="bgm" src="musik.mp3" loop preload="auto"></audio>
+<button type="button" id="mus" hidden>♫ Musik: nyala</button>
+<script src="vendor/qrcode.js"></script>
 <script src="app.js"></script>
+
 </body>
 </html>
